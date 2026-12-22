@@ -147,16 +147,16 @@ function hit(clientX, clientY) {
 }
 
 // ---- Windows
-// Where a picture comes from, for the strip under it. The title letters are cut from pictures on the page.
+// Where a picture comes from, for the title bar. The title letters are cut from pictures on the page.
 function source(name) {
   const [from, page, licence, terms] = sources[name.replace('letter-', '')] || [];
   if (!from) return null;
-  const strip = make('div', 'source'), add = (text, href) => {
+  const strip = make('span', 'source'), add = (text, href) => {
     const node = make(href ? 'a' : 'span', '', text);
     if (href) node.href = href;
     strip.append(strip.children.length ? ', ' : '', node);
   };
-  if (stickers[name]) strip.append('Cutout: ');
+  if (stickers[name]) { strip.classList.add('aside'); strip.append('cutout: '); }
   add(from, page);
   if (licence) add(licence, terms);
   if (terms) add('altered');
@@ -179,7 +179,9 @@ function openPiece(piece, byKeyboard) {
   const bar = make('div', 'bar'), close = make('button', 'close');
   close.setAttribute('aria-label', 'Close');
   close.onclick = () => { box.remove(); if (byKeyboard) piece.node.focus(); };
-  bar.append(make('b', '', link ? link.name : ''), close);
+  const title = make('b', '', link ? link.name + ' ' : ''), from = source(piece.name);
+  if (from) title.append(from);
+  bar.append(title, close);
   box.append(bar);
   box.style.width = w + 'px';
   if (link) {
@@ -189,8 +191,6 @@ function openPiece(piece, byKeyboard) {
     go.append(picture(link.shot), make('span', 'go', '↗'));
     box.append(go);
   } else box.append(cheese(piece.name, w, h));
-  const from = source(piece.name);
-  if (from) box.append(from);
   desk.append(box);
   const x = left + piece.x * scale - w / 2, y = up + piece.y * scale - box.offsetHeight / 2;
   box.style.left = clamp(x, 8, W - w - 8) + 'px';
@@ -296,7 +296,7 @@ desk.addEventListener('pointerdown', e => {
   const box = e.target.closest('.window');
   if (!box) return;
   if (box !== desk.lastChild && !e.target.closest('button, a, canvas')) desk.append(box);
-  if (!e.target.closest('.bar') || e.target.closest('button')) return;
+  if (!e.target.closest('.bar') || e.target.closest('button, a')) return;
   const dx = e.clientX - box.offsetLeft, dy = e.clientY - box.offsetTop;
   const move = m => {
     box.style.left = clamp(m.clientX - dx, 60 - box.offsetWidth, innerWidth - 60) + 'px';
