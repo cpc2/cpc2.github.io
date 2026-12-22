@@ -58,6 +58,13 @@ h1 .halo {fill:#14131c;stroke:#14131c;stroke-width:26}
 .motif .close {width:20px;height:19px;background:#a9c4c6;border:2px solid;border-color:#d8e8e9 #33585c #33585c #d8e8e9}
 .motif .close::after {content:"";position:absolute;left:3px;right:3px;top:6px;height:3px;background:#33585c}
 
+/* Where the picture comes from: a status bar in the style of each window. */
+.source {padding:6px 9px;font:14px/1.25 W95FA,Arial,sans-serif;color:#111;background:#c3c3c3;cursor:auto;overflow-wrap:anywhere}
+.source a {color:#000082}
+.win .source {border:1px solid;border-color:#808080 #fff #fff #808080}
+.mac .source {border-top:1px solid #111;background:#fff;font:12px/1.35 Chicago,Geneva,Arial,sans-serif}
+.motif .source {background:#a9c4c6;border-top:2px solid #33585c;font:13px/1.3 Arial,sans-serif}
+
 /* Fingers need a big, plain X, in the same corner of every window. */
 @media (pointer:coarse) {
   .window .bar {height:46px;padding:0 5px 0 12px}
@@ -77,16 +84,3 @@ h1 .halo {fill:#14131c;stroke:#14131c;stroke-width:26}
 #ring-window img {width:44px;height:36px}
 #ring-window a {display:block;padding:9px 16px;color:#111;font:15px/1.2 Chicago,Geneva,Arial,sans-serif;text-decoration:none}
 #ring-window a:hover {background:#111;color:#fff}
-
-/* Picture credits */
-.credits {background:#efe2c2}
-.credits main {max-width:900px;margin:auto;padding:5vw 20px}
-.credits h1 {position:static;font:normal clamp(36px,6vw,64px)/1 var(--heavy);letter-spacing:-.03em;margin:0 0 20px;filter:none}
-.credits h2 {font:normal 26px/1.1 var(--heavy);margin:44px 0 10px}
-.credits .mags li {grid-template-columns:1fr 2fr}
-.credits b {font-weight:normal}
-.credits ul {list-style:none;padding:0;margin:26px 0}
-.credits li {display:grid;grid-template-columns:1fr 1fr 9em;gap:4px 18px;margin:0;padding:8px 0;border-bottom:1px solid #1d1b1940;overflow-wrap:anywhere}
-.credits a {color:#192880}
-.credits p {max-width:65ch;margin:12px 0}
-@media(max-width:600px) {.credits li,.credits .mags li {grid-template-columns:1fr}}

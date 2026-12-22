@@ -109,7 +109,6 @@ const pictures = {
   vrnasa: [0.847, '00c000bf801ffc00fff007ff807ff80fff81fff83ffc07ffc0fffc0ffff8ffff87fffe7ffff7ffff7ffff7fffe7fffc3cdb8'],
   walkman: [0.973, '01fc007ff00fff83fffc7fffcffffeffffeffffffffffffffeffffc7fffcffff8ffff8ffff87fff81fff00ffe003fc000f00'],
   'word-birds': [3.827],
-  'word-camera': [2.888],
   'word-cup': [1.74],
   'word-detective': [5.17],
   'word-disks': [1.95],

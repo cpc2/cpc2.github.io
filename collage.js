@@ -13,7 +13,6 @@ const stickers = {
   snoo: {name: 'PictureGame', label: .98, link: 'https://www.reddit.com/r/PictureGame/', shot: 'open-picturegame'},
   phone: {name: 'Boombot Ring', ring: true},
   disks: {name: 'GitHub', link: 'https://github.com/cpc2'},
-  camera: {name: 'Picture credits', link: 'credits.html'},
 };
 const letters = ['nebula', 'minerals', 'torus', 'goose'];
 const looks = ['win', 'mac', 'motif'];
@@ -148,6 +147,21 @@ function hit(clientX, clientY) {
 }
 
 // ---- Windows
+// Where a picture comes from, for the strip under it. The title letters are cut from pictures on the page.
+function source(name) {
+  const [from, page, licence, terms] = sources[name.replace('letter-', '')] || [];
+  if (!from) return null;
+  const strip = make('div', 'source'), add = (text, href) => {
+    const node = make(href ? 'a' : 'span', '', text);
+    if (href) node.href = href;
+    strip.append(strip.children.length ? ', ' : '', node);
+  };
+  if (stickers[name]) strip.append('Cutout: ');
+  add(from, page);
+  if (licence) add(licence, terms);
+  if (terms) add('altered');
+  return strip;
+}
 function openPiece(piece, byKeyboard) {
   const link = stickers[piece.name];
   if (link?.ring) { ringWindow.hidden = !ringWindow.hidden; if (!ringWindow.hidden && byKeyboard) ringWindow.querySelector('a').focus(); return; }
@@ -175,6 +189,8 @@ function openPiece(piece, byKeyboard) {
     go.append(picture(link.shot), make('span', 'go', '↗'));
     box.append(go);
   } else box.append(cheese(piece.name, w, h));
+  const from = source(piece.name);
+  if (from) box.append(from);
   desk.append(box);
   const x = left + piece.x * scale - w / 2, y = up + piece.y * scale - box.offsetHeight / 2;
   box.style.left = clamp(x, 8, W - w - 8) + 'px';
@@ -254,6 +270,9 @@ stage.addEventListener('pointermove', e => {
   if (now === hovered) return;
   hovered?.classList.remove('lit');
   now?.classList.add('lit');
+  // These go straight to their page, so the source shows on hover.
+  const straight = now && !stickers[over.name].shot && sources[over.name];
+  if (straight) stage.title = straight[0]; else stage.removeAttribute('title');
   hovered = now;
 });
 stage.addEventListener('pointerleave', () => { hovered?.classList.remove('lit'); hovered = null; });
