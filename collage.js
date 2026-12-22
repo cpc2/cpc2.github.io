@@ -7,8 +7,7 @@ const stickers = {
   hoopoe: {name: 'Tweetmoder', link: 'https://github.com/cpc2/tweetmoder', shot: 'open-tweetmoder'},
   detective: {name: 'Nutrimaxxer', link: 'https://nutrimaxxer.cpc2.org/', shot: 'open-nutrimaxxer'},
   pc: {name: 'desktop.html', link: 'https://github.com/cpc2/desktop.html', shot: 'open-desktop'},
-  // Just a picture until the magazine is online. Then uncomment this and add the link back to index.html.
-  // issue: {name: 'The Next Century', label: 1.12, link: 'https://cpc2.org/next-century/', shot: 'open-predictions'},
+  issue: {name: 'The Next Century', label: 1.12, link: 'https://cpc2.org/next-century/', shot: 'open-predictions'},
   birds: {name: 'Twitter', label: .9, link: 'https://x.com/sipsy22'},
   cup: {name: 'Ko-fi', link: 'https://ko-fi.com/sipsy'},
   snoo: {name: 'PictureGame', label: .98, link: 'https://www.reddit.com/r/PictureGame/', shot: 'open-picturegame'},
