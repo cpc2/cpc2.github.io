@@ -50,7 +50,6 @@ const pictures = {
   hotkeys: [0.868, ''],
   infinity: [1.404, ''],
   issue: [0.758, 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'],
-  keyboard: [1.362, '000f0003f800ff807ff80fffc1fffc7fffcffffeffffefffffffffffffff7fffe7fffc3fff01ffc00ff800ff000fc0007800'],
   lasers: [0.905, ''],
   'letter-goose': [1],
   'letter-minerals': [1],
