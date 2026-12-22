@@ -1,37 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>cpc2.org - Coming Soon</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/svg+xml" href="boombot-icon.svg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16131a">
+  <title>cpc2</title>
+  <meta name="description" content="cpc2's homepage.">
+  <meta property="og:title" content="cpc2">
+  <meta property="og:url" content="https://cpc2.org/">
+  <meta property="og:image" content="https://cpc2.org/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="art.js"></script>
+  <script defer src="layout.js"></script>
+  <script defer src="collage.js"></script>
 </head>
-<body>
-    <div class="scanlines"></div>
-    <div class="terminal">
-        <div class="output main-message">
-             <span class="prompt">></span><span class="text">Coming Soon</span><span id="cursor"></span>
-        </div>
-    </div>
-
-    <footer>
-        <div class="webring-header">
-            <img src="boombot-icon.svg" class="webring-icon">
-            <span>[Boombot Ring]</span>
-        </div>
-        <nav class="webring-links">
-            <a href="https://mizumyst.com" target="_blank" rel="noopener noreferrer">mizumyst.com</a>
-            <span class="separator">|</span>
-            <a href="https://wrenches.online" target="_blank" rel="noopener noreferrer">wrenches.online</a>
-            <span class="separator">|</span>
-            <a href="https://blog.javalim.com" target="_blank" rel="noopener noreferrer">blog.javalim.com</a>
-            <span class="separator">|</span>
-            <a href="https://sanalog.net/blog" target="_blank" rel="noopener noreferrer">sanalog.net/blog</a>
-        </nav>
-    </footer>
+<body class="home">
+  <main id="stage">
+    <div id="board"></div>
+    <noscript>
+      <p class="plain">
+        <a href="https://imagemasker.github.io/">ImageMasker</a>
+        <a href="https://nutrimaxxer.cpc2.org/">Nutrimaxxer</a>
+        <a href="https://github.com/cpc2/tweetmoder">Tweetmoder</a>
+        <a href="https://github.com/cpc2/desktop.html">desktop.html</a>
+        <a href="https://www.reddit.com/r/PictureGame/">PictureGame</a>
+        <a href="https://github.com/cpc2">GitHub</a>
+        <a href="https://x.com/sipsy22">Twitter</a>
+        <a href="https://ko-fi.com/sipsy">Ko-fi</a>
+        <a href="credits.html">Picture credits</a></p>
+    </noscript>
+  </main>
+  <div id="windows"></div>
+  <section class="window mac" id="ring-window" aria-label="Boombot Ring" hidden>
+    <div class="bar"><b>Boombot Ring</b><button class="close" aria-label="Close"></button></div>
+    <nav aria-label="Boombot Ring">
+      <img src="boombot-icon.svg" alt="">
+      <a href="https://mizumyst.com">mizumyst.com</a>
+      <a href="https://wrenches.online">wrenches.online</a>
+      <a href="https://blog.javalim.com">blog.javalim.com</a>
+      <a href="https://sanalog.net/blog">sanalog.net/blog</a>
+    </nav>
+  </section>
 </body>
 </html>
