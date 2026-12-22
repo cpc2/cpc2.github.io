@@ -54,6 +54,18 @@ h1 .halo {fill:#14131c;stroke:#14131c;stroke-width:26}
 .motif .close {width:20px;height:19px;background:#a9c4c6;border:2px solid;border-color:#d8e8e9 #33585c #33585c #d8e8e9}
 .motif .close::after {content:"";position:absolute;left:3px;right:3px;top:6px;height:3px;background:#33585c}
 
+/* Fingers need a big, plain X, in the same corner of every window. */
+@media (pointer:coarse) {
+  .window .bar {height:46px;padding:0 5px 0 12px}
+  .window .bar b {order:1}
+  .win {background-size:100% 52px}
+  .window .close {order:2;width:38px;height:36px;margin-left:auto;background:#c3c3c3;border:2px solid;border-color:#fff #222 #222 #fff;box-shadow:none}
+  .mac .close {background:#fff;border-color:#111}
+  .motif .close {background:#a9c4c6;border-color:#d8e8e9 #33585c #33585c #d8e8e9}
+  .window .close::before {inset:-6px}
+  .window .close::after {content:"";position:absolute;inset:5px 6px;height:auto;background:linear-gradient(45deg,transparent 45%,#000 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,#000 45% 55%,transparent 55%)}
+}
+
 /* The webring */
 #ring-window {position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;width:250px}
 #ring-window .bar {cursor:default}

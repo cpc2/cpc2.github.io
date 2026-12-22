@@ -206,8 +206,9 @@ function cheese(name, w, h) {
 ringWindow.querySelector('.close').onclick = () => { ringWindow.hidden = true; };
 
 // ---- Pointer: click opens, drag moves.
-let held = null, hovered = null;
+let held = null, hovered = null, touch = false;
 stage.addEventListener('pointerdown', e => {
+  touch = e.pointerType === 'touch';
   if (e.button) return;
   const piece = hit(e.clientX, e.clientY);
   if (!piece) return;
@@ -240,6 +241,13 @@ stage.addEventListener('pointerleave', () => { hovered?.classList.remove('lit');
 let pressed = null;
 stage.addEventListener('pointerup', () => { pressed = held && !held.moved ? held.piece : null; held = null; });
 stage.addEventListener('click', e => {
+  // On a phone, a tap next to an open window closes it instead of piling another on top.
+  if (e.detail && touch && (desk.lastChild || !ringWindow.hidden)) {
+    desk.replaceChildren();
+    ringWindow.hidden = true;
+    pressed = null;
+    return;
+  }
   if (e.detail && pressed) openPiece(pressed);
   pressed = null;
 });
