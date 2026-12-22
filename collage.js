@@ -7,8 +7,8 @@ const stickers = {
   hoopoe: {name: 'Tweetmoder', link: 'https://github.com/cpc2/tweetmoder', shot: 'open-tweetmoder'},
   detective: {name: 'Nutrimaxxer', link: 'https://nutrimaxxer.cpc2.org/', shot: 'open-nutrimaxxer'},
   pc: {name: 'desktop.html', link: 'https://github.com/cpc2/desktop.html', shot: 'open-desktop'},
-  issue: {name: 'The Next Century', label: 1.12, link: 'https://cpc2.org/next-century/', shot: 'open-next-century'},
-  birds: {name: 'Twitter', label: .9, link: 'https://x.com/sipsy22'},
+  issue: {name: 'The Next Century', label: 1.23, link: 'https://cpc2.org/next-century/', shot: 'open-next-century'},
+  birds: {name: 'Twitter', label: 1.17, link: 'https://x.com/sipsy22'},
   cup: {name: 'Ko-fi', link: 'https://ko-fi.com/sipsy'},
   snoo: {name: 'PictureGame', label: .98, link: 'https://www.reddit.com/r/PictureGame/', shot: 'open-picturegame'},
   phone: {name: 'Boombot Ring', ring: true},
@@ -73,7 +73,8 @@ function fit() {
     const rx = (p.w * Math.cos(a) + p.h * Math.sin(a)) / 2 * scale, ry = (p.w * Math.sin(a) + p.h * Math.cos(a)) / 2 * scale;
     if (x + rx < 0 || y + ry < 0 || x - rx > W || y - ry > H) continue;
     p.shown = true;
-    p.node.prepend(picture(p.name));
+    p.node.prepend(picture(p.file));
+    p.shade?.append(picture('shade-' + p.name));
   }
 }
 
@@ -81,19 +82,30 @@ function paste(name) {
   current = name;
   pieces = [];
   board.replaceChildren();
-  const {photos, pieces: cutouts, stickers: links, edges, title: [tx, ty, tw]} = boards[name];
+  const {photos, pieces: cutouts, stickers: links, edges, title: [tx, ty, tw], quiet: [from, to]} = boards[name];
   const tall = name === 'tall', head = masthead(tall ? ['CP', 'C2'] : ['CPC2']);
   titleBox = {x: tx, y: ty, w: tw, h: tw / (tall ? 628 / 608 : 1228 / 308), tall};
   head.style.cssText = `left:${tx}px;top:${ty}px;width:${tw}px;height:${titleBox.h}px`;
-  let z = 0;
+  let z = 0, floor = 0;
   const stick = kind => ([art, x, y, w, tilt]) => {
     const link = kind === 'sticker' && stickers[art];
     const node = make(link ? 'button' : 'div', 'piece ' + kind), h = w / pictures[art][0];
-    const piece = {name: art, node, x, y, w, h, tilt, z: ++z};
+    const piece = {name: art, file: art, node, x, y, w, h, tilt, z: ++z};
     node.style.cssText = `left:${x - w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px;z-index:${z};transform:rotate(${tilt}deg)`;
+    // The closer to the links, the less colour: photos turn into one-ink prints, cutouts go grey.
+    const faded = link ? 0 : clamp((y - from) / (to - from), 0, 1);
+    if (faded) {
+      if (kind === 'photo') piece.file += faded > .6 ? '-ink' : '-tint';
+      node.style.filter = `${kind === 'photo' ? '' : `grayscale(${faded.toFixed(2)}) `}brightness(${(1 - .22 * faded).toFixed(2)}) var(--shadow)`;
+    }
     if (link) {
+      piece.file = 'link-' + art;
+      piece.shade = make('div', 'shade');
+      piece.shade.style.cssText = node.style.cssText;
+      piece.shade.style.zIndex = floor;
+      board.append(piece.shade);
       // The name is made of scraps of headlines glued over the bottom edge.
-      const label = picture('word-' + art), lw = w * (link.label || (link.shot ? .8 : .72)), lh = lw / pictures['word-' + art][0];
+      const label = picture('word-' + art), lw = w * (link.label || (link.shot ? .93 : .94)), lh = lw / pictures['word-' + art][0];
       label.className = 'word';
       label.style.cssText = `width:${lw}px;height:${lh}px;left:${(w - lw) / 2}px;top:${h - lh * .8}px;transform:rotate(${-tilt * 1.4}deg)`;
       piece.label = [(w - lw) / 2, h - lh * .8, lw, lh];
@@ -109,6 +121,8 @@ function paste(name) {
   board.append(head);
   edges.forEach(stick('cutout'));
   cutouts.forEach(stick('cutout'));
+  // All the shadows lie under all the links, so no link darkens the one next to it.
+  floor = ++z;
   links.forEach(stick('sticker'));
 }
 
@@ -219,13 +233,19 @@ stage.addEventListener('pointermove', e => {
   if (held) {
     const dx = e.clientX - held.x, dy = e.clientY - held.y, {piece} = held;
     if (!held.moved && Math.hypot(dx, dy) < 7) return;
-    if (!held.moved && piece.node) piece.node.style.zIndex = piece.z = ++front;
+    if (!held.moved && piece.node) {
+      if (piece.shade) piece.shade.style.zIndex = ++front;
+      piece.node.style.zIndex = piece.z = ++front;
+    }
     held.moved = true;
     if (!piece.node) return;
     piece.x = held.px + dx / scale;
     piece.y = held.py + dy / scale;
-    piece.node.style.left = piece.x - piece.w / 2 + 'px';
-    piece.node.style.top = piece.y - piece.h / 2 + 'px';
+    for (const node of [piece.node, piece.shade]) {
+      if (!node) continue;
+      node.style.left = piece.x - piece.w / 2 + 'px';
+      node.style.top = piece.y - piece.h / 2 + 'px';
+    }
     return;
   }
   if (e.pointerType === 'touch') return;

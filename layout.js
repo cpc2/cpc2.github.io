@@ -1,11 +1,12 @@
 'use strict';
 // The arrangement. Every piece has one fixed place: [picture, x, y, width, tilt], back to front.
 // x and y are the middle of the piece. The `core` box is always on screen; what lies outside it
-// only fills the edges of wider or taller screens. Nothing here moves when the page is zoomed.
+// only fills the edges of wider or taller screens. Between the two `quiet` heights the background
+// loses its own colours, so the links below stand out. Nothing here moves when the page is zoomed.
 const boards = {
   wide: {
     core: [1600, 900], spread: [-420, -350, 2020, 1250],
-    title: [110, 30, 1380],
+    title: [110, 30, 1380], quiet: [380, 640],
     photos: [
       ['goose', 380, 420, 1100, 2], ['minerals', 1250, 400, 900, -3], ['goose', 800, 1000, 1900, -2],
       ['cells', -250, -230, 420, -4], ['cave', 110, -240, 480, 3], ['outpost', 480, -230, 480, -3], ['maze', 860, -230, 540, 2], ['nebula', 1200, -230, 420, 5], ['motherboard', 1530, -240, 460, -3], ['lasers', 1860, -220, 360, 4],
@@ -26,11 +27,11 @@ const boards = {
       // The middle
       ['brain', 425, 575, 165, 7], ['spiraleye', 42, 625, 130, -5], ['silicon', 1205, 660, 185, -8], ['probe', 1175, 560, 140, 12], ['textface', 1575, 700, 130, 6], ['eyelens', 700, 610, 130, 0],
       // Behind the front row: only a few, so the links have room
-      ['robot', 38, 790, 120, -7], ['terminal', 400, 850, 215, -5], ['eyes', 958, 735, 95, 8], ['glowhead', 1228, 806, 172, 4], ['pentium', 658, 862, 130, 12],
+      ['robot', 38, 790, 120, -7], ['terminal', 400, 850, 215, -5], ['eyes', 958, 735, 95, 8], ['glowhead', 1228, 806, 172, 4], ['pentium', 688, 862, 130, 12],
     ],
     stickers: [
-      ['snoo', 408, 668, 176, -7], ['mask', 205, 612, 262, -5], ['hoopoe', 632, 650, 262, 3], ['detective', 1070, 616, 236, -3], ['pc', 1390, 622, 312, 4], ['issue', 848, 632, 158, 5],
-      ['disks', 192, 828, 118, -8], ['phone', 532, 834, 146, 5], ['cup', 800, 832, 122, -5], ['camera', 1056, 837, 122, -3], ['birds', 1386, 818, 100, -4],
+      ['snoo', 412, 660, 176, -7], ['mask', 190, 608, 262, -5], ['hoopoe', 650, 646, 262, 3], ['detective', 1112, 612, 236, -3], ['pc', 1405, 618, 312, 4], ['issue', 880, 628, 158, 5],
+      ['disks', 200, 824, 118, -8], ['phone', 560, 832, 146, 5], ['cup', 810, 826, 122, -5], ['camera', 1070, 832, 122, -3], ['birds', 1392, 816, 100, -4],
     ],
     // Only seen on screens that are not 16:9
     edges: [
@@ -41,7 +42,7 @@ const boards = {
   },
   tall: {
     core: [900, 1740], spread: [-460, -260, 1360, 2060],
-    title: [44, 44, 812],
+    title: [44, 44, 812], quiet: [800, 1100],
     photos: [
       ['minerals', 200, 300, 1100, 2], ['goose', 700, 1000, 1500, -3], ['minerals', 300, 1600, 1200, 3], ['goose', 900, 200, 1000, 2],
       ['cells', -260, -100, 460, -4], ['cave', 90, -90, 480, 3], ['outpost', 470, -90, 480, -3], ['nebula', 840, -80, 440, 4], ['motherboard', 1200, -90, 460, -3],
