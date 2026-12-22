@@ -147,21 +147,6 @@ function hit(clientX, clientY) {
 }
 
 // ---- Windows
-// Where a picture comes from, for the title bar. The title letters are cut from pictures on the page.
-function source(name) {
-  const [from, page, licence, terms] = sources[name.replace('letter-', '')] || [];
-  if (!from) return null;
-  const strip = make('span', 'source'), add = (text, href) => {
-    const node = make(href ? 'a' : 'span', '', text);
-    if (href) node.href = href;
-    strip.append(strip.children.length ? ', ' : '', node);
-  };
-  if (stickers[name]) { strip.classList.add('aside'); strip.append('cutout: '); }
-  add(from, page);
-  if (licence) add(licence, terms);
-  if (terms) add('altered');
-  return strip;
-}
 function openPiece(piece, byKeyboard) {
   const link = stickers[piece.name];
   if (link?.ring) { ringWindow.hidden = !ringWindow.hidden; if (!ringWindow.hidden && byKeyboard) ringWindow.querySelector('a').focus(); return; }
@@ -179,9 +164,8 @@ function openPiece(piece, byKeyboard) {
   const bar = make('div', 'bar'), close = make('button', 'close');
   close.setAttribute('aria-label', 'Close');
   close.onclick = () => { box.remove(); if (byKeyboard) piece.node.focus(); };
-  const title = make('b', '', link ? link.name + ' ' : ''), from = source(piece.name);
-  if (from) title.append(from);
-  bar.append(title, close);
+  // The title says where a picture comes from. The title letters are cut from pictures on the page.
+  bar.append(make('b', '', link ? link.name : sources[piece.name.replace('letter-', '')]), close);
   box.append(bar);
   box.style.width = w + 'px';
   if (link) {
@@ -270,9 +254,6 @@ stage.addEventListener('pointermove', e => {
   if (now === hovered) return;
   hovered?.classList.remove('lit');
   now?.classList.add('lit');
-  // These go straight to their page, so the source shows on hover.
-  const straight = now && !stickers[over.name].shot && sources[over.name];
-  if (straight) stage.title = straight[0]; else stage.removeAttribute('title');
   hovered = now;
 });
 stage.addEventListener('pointerleave', () => { hovered?.classList.remove('lit'); hovered = null; });
@@ -296,7 +277,7 @@ desk.addEventListener('pointerdown', e => {
   const box = e.target.closest('.window');
   if (!box) return;
   if (box !== desk.lastChild && !e.target.closest('button, a, canvas')) desk.append(box);
-  if (!e.target.closest('.bar') || e.target.closest('button, a')) return;
+  if (!e.target.closest('.bar') || e.target.closest('button')) return;
   const dx = e.clientX - box.offsetLeft, dy = e.clientY - box.offsetTop;
   const move = m => {
     box.style.left = clamp(m.clientX - dx, 60 - box.offsetWidth, innerWidth - 60) + 'px';

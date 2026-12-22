@@ -35,7 +35,7 @@ h1 .halo {fill:#14131c;stroke:#14131c;stroke-width:26}
 .window {position:absolute;pointer-events:auto;touch-action:none}
 .window[hidden] {display:none}
 .bar {display:flex;align-items:center;cursor:move;user-select:none;-webkit-user-select:none}
-.bar b {font-weight:normal;overflow:hidden;white-space:nowrap}
+.bar b {font-weight:normal}
 .window canvas {display:block;width:100%;cursor:crosshair}
 .shot {position:relative;display:block;background:#fff}
 .shot img {display:block;width:100%;aspect-ratio:1.6;object-fit:cover;object-position:top}
@@ -58,19 +58,12 @@ h1 .halo {fill:#14131c;stroke:#14131c;stroke-width:26}
 .motif .close {width:20px;height:19px;background:#a9c4c6;border:2px solid;border-color:#d8e8e9 #33585c #33585c #d8e8e9}
 .motif .close::after {content:"";position:absolute;left:3px;right:3px;top:6px;height:3px;background:#33585c}
 
-/* Where the picture comes from, in the title bar. */
-.bar b {white-space:normal}
-.bar a {white-space:nowrap;color:inherit;text-decoration-thickness:1px;text-underline-offset:2px}
-.aside {margin-left:14px;opacity:.8}
-
 /* Fingers need a big, plain X, in the same corner of every window. */
 @media (pointer:coarse) {
   .window .bar {height:46px;padding:0 5px 0 12px}
   .window .bar b {padding-right:8px}
   .mac .bar b {padding:4px 8px}
   .window .bar b {order:1;margin:0}
-  .aside {display:block;margin:4px 0 0;font-size:13px;white-space:nowrap}
-  .mac .aside {font-size:11px}
   .win {background-size:100% 52px}
   .window .close {order:2;width:38px;height:36px;margin-left:auto;background:#c3c3c3;border:2px solid;border-color:#fff #222 #222 #fff;box-shadow:none}
   .mac .close {background:#fff;border-color:#111}
