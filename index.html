@@ -12,16 +12,21 @@
   <meta property="og:image" content="https://cpc2.org/cover.jpg?3">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?6">
+  <link rel="stylesheet" href="style.css?7">
   <script defer src="art.js?4"></script>
   <script defer src="sources.js?3"></script>
   <script defer src="layout.js?4"></script>
-  <script defer src="collage.js?7"></script>
+  <script defer src="collage.js?8"></script>
 </head>
 <body class="home">
   <main id="stage">
+    <picture id="poster">
+      <source media="(max-aspect-ratio: 19/20)" srcset="whole/tall.avif?88b90e">
+      <img src="whole/wide.avif?d45e93" alt="" draggable="false" fetchpriority="high">
+    </picture>
     <div id="board"></div>
     <noscript>
+      <style>#poster {display:none}</style>
       <p class="plain">
         <a href="https://imagemasker.github.io/">ImageMasker</a>
         <a href="https://nutrimaxxer.cpc2.org/">Nutrimaxxer</a>

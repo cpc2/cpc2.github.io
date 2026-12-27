@@ -20,6 +20,7 @@ const backdrops = ['plasma', 'infinity', 'pinkgrid', 'nebula', 'thermal', 'chess
 
 const stage = document.getElementById('stage');
 const board = document.getElementById('board');
+const poster = document.getElementById('poster');
 const desk = document.getElementById('windows');
 const ringWindow = document.getElementById('ring-window');
 const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
@@ -58,8 +59,9 @@ let current, pieces = [], titleBox, scale = 1, left = 0, up = 0, front = 1000;
 
 // One board for wide screens, one for tall ones. It is only ever scaled as a whole.
 function fit() {
-  const W = stage.clientWidth, H = stage.clientHeight, name = W / H < .95 ? 'tall' : 'wide';
-  if (name !== current) paste(name);
+  const W = stage.clientWidth, H = stage.clientHeight, name = W / H <= .95 ? 'tall' : 'wide';
+  const fresh = name !== current;
+  if (fresh) paste(name);
   const {core: [w, h], spread: [x0, y0, x1, y1]} = boards[name];
   scale = Math.max(Math.min(W / w, H / h), W / (x1 - x0), H / (y1 - y0));
   left = (W - w * scale) / 2;
@@ -75,6 +77,19 @@ function fit() {
     p.node.prepend(picture(p.file));
     p.shade?.append(picture('shade-' + p.name));
   }
+  if (fresh) unveil();
+}
+
+// Until every piece is in, one picture of the finished board stands in for it. Then they swap, all at once.
+let turn = 0;
+async function unveil() {
+  const mine = ++turn, images = [...board.querySelectorAll('img'), ...letters.map(n => picture('letter-' + n))];
+  stage.classList.add('waiting');
+  poster.hidden = false;
+  await Promise.allSettled([document.fonts.load('380px Archivo'), ...images.map(i => i.decode())]);
+  if (mine !== turn) return;
+  stage.classList.remove('waiting');
+  setTimeout(() => { if (mine === turn) poster.hidden = true; }, 300);
 }
 
 function paste(name) {

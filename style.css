@@ -12,6 +12,13 @@ button {font:inherit;color:inherit;border:0;padding:0;background:none;cursor:poi
 .home {height:100vh;height:100svh;overflow:hidden}
 #stage {position:relative;isolation:isolate;height:100%;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
 #board {position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+/* One picture of the whole board, shown until all the real pieces are in. The sizes match fit() in collage.js. */
+#poster {pointer-events:none}
+#poster[hidden] {display:none}
+#poster img {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none;height:auto;width:calc(2440*max(min(100vw/1600,100svh/900),100vw/2440,100svh/1600))}
+@media (max-aspect-ratio:19/20) {#poster img {width:calc(1820*max(min(100vw/900,100svh/1740),100vw/1820,100svh/2320))}}
+#board {transition:opacity .25s}
+.waiting #board {opacity:0;transition:none}
 .piece {position:absolute;pointer-events:none}
 .piece img {position:absolute;left:0;top:0;width:100%;height:100%}
 .photo {--shadow:drop-shadow(1px 3px 3px #000a);filter:var(--shadow)}
